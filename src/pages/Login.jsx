@@ -26,7 +26,7 @@ export default function Login() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-brand via-emerald-600 to-brand-deep p-12 text-white animate-gradient lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-brand via-violet-400 to-pink-400 p-12 text-white animate-gradient lg:flex lg:flex-col lg:justify-between">
         <span className="animate-drift absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-gold/40 blur-3xl" aria-hidden="true" />
         <span className="animate-drift absolute -left-20 top-10 h-64 w-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
         <Link to="/" className="relative font-display text-2xl font-extrabold">Sahulat</Link>
@@ -45,7 +45,7 @@ export default function Login() {
       </aside>
 
       <div className="flex items-center justify-center p-6">
-        <form onSubmit={handleSubmit(onSubmit)} className="animate-rise card w-full max-w-sm space-y-5 p-8 shadow-[0_30px_60px_-30px_rgba(10,77,60,0.4)]">
+        <form onSubmit={handleSubmit(onSubmit)} className="animate-rise card w-full max-w-sm space-y-5 p-8 shadow-[0_30px_60px_-30px_rgba(91,75,214,0.4)]">
           <div>
             <h1 className="text-3xl font-bold">Welcome back</h1>
             <p className="mt-1 text-slate-600">Log in to your account.</p>

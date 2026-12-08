@@ -6,52 +6,63 @@
   body {
     @apply bg-paper font-body text-ink antialiased;
     background-image:
-      radial-gradient(circle at 10% 0%, rgba(244, 169, 60, 0.10), transparent 35%),
-      radial-gradient(circle at 90% 10%, rgba(14, 107, 83, 0.10), transparent 40%);
+      radial-gradient(circle at 8% 0%, rgba(255, 158, 196, 0.22), transparent 38%),
+      radial-gradient(circle at 92% 8%, rgba(124, 108, 240, 0.18), transparent 42%),
+      radial-gradient(circle at 50% 100%, rgba(125, 220, 196, 0.18), transparent 45%);
     background-attachment: fixed;
   }
   h1, h2, h3 {
     @apply font-display tracking-tight;
   }
+  ::selection { background: #E4DEFF; color: #2B2250; }
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-white/80 bg-white/90 p-5 shadow-[0_8px_30px_-12px_rgba(10,77,60,0.18)] backdrop-blur transition duration-300;
+    @apply rounded-3xl border border-white bg-white/85 p-5 shadow-soft backdrop-blur transition duration-300;
   }
   .card-lift {
-    @apply hover:-translate-y-1 hover:shadow-[0_22px_44px_-18px_rgba(10,77,60,0.38)];
+    @apply hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-22px_rgba(124,108,240,0.5)];
   }
+  /* Cute pill buttons with a soft shine sweep on hover */
+  .btn, .btn-gold, .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-2.5 font-bold transition duration-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush;
+  }
+  .btn::after, .btn-gold::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/40 transition-all duration-700;
+  }
+  .btn:hover::after, .btn-gold:hover::after { @apply left-[130%]; }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-deep px-5 py-2.5 font-semibold text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+    @apply bg-gradient-to-r from-brand via-violet-400 to-blush text-white shadow-glow hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-12px_rgba(255,120,180,0.6)] disabled:hover:translate-y-0;
   }
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold to-amber-400 px-5 py-2.5 font-semibold text-ink shadow-gold transition duration-300 hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-50;
+    @apply bg-gradient-to-r from-gold to-blush text-ink shadow-gold hover:-translate-y-0.5;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-5 py-2.5 font-semibold text-ink backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+    @apply border-2 border-brand/25 bg-white/80 text-brand-deep backdrop-blur hover:-translate-y-0.5 hover:border-brand hover:bg-brand-soft;
   }
   .input {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-ink transition duration-200 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15;
+    @apply w-full rounded-2xl border-2 border-violet-100 bg-white/90 px-4 py-2.5 text-ink transition duration-200 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15;
   }
   .chip {
-    @apply rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-brand hover:text-brand;
+    @apply rounded-full border-2 border-violet-100 bg-white px-4 py-1.5 text-sm font-semibold text-slate-600 transition duration-200 hover:-translate-y-0.5 hover:border-brand hover:bg-brand-soft hover:text-brand-deep;
   }
   .text-gradient {
-    @apply bg-gradient-to-r from-brand via-emerald-500 to-gold bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand via-blush to-gold bg-clip-text text-transparent;
   }
   .mesh {
     background:
-      radial-gradient(circle at 15% 20%, rgba(244, 169, 60, 0.28), transparent 42%),
-      radial-gradient(circle at 85% 10%, rgba(14, 107, 83, 0.22), transparent 45%),
-      radial-gradient(circle at 60% 100%, rgba(14, 107, 83, 0.14), transparent 50%);
+      radial-gradient(circle at 15% 20%, rgba(255, 158, 196, 0.32), transparent 42%),
+      radial-gradient(circle at 85% 10%, rgba(124, 108, 240, 0.26), transparent 45%),
+      radial-gradient(circle at 60% 100%, rgba(125, 220, 196, 0.24), transparent 50%);
   }
   .skeleton {
-    @apply relative overflow-hidden bg-slate-200/70;
+    @apply relative overflow-hidden bg-violet-100/70;
   }
   .skeleton::after {
     content: "";
-    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent;
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/80 to-transparent;
     animation: shimmer 1.4s infinite;
   }
 }
@@ -69,9 +80,9 @@
   50% { background-position: 100% 50%; }
 }
 @keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(14, 107, 83, 0.45); }
-  70% { box-shadow: 0 0 0 12px rgba(14, 107, 83, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(14, 107, 83, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(124, 108, 240, 0.45); }
+  70% { box-shadow: 0 0 0 12px rgba(124, 108, 240, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 108, 240, 0); }
 }
 @keyframes shimmer {
   100% { transform: translateX(100%); }
@@ -80,12 +91,23 @@
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(24px, -16px) scale(1.06); }
 }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
 
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .animate-gradient { background-size: 200% 200%; animation: gradientShift 9s ease infinite; }
 .animate-pulse-ring { animation: pulseRing 2s infinite; }
 .animate-drift { animation: drift 12s ease-in-out infinite; }
+.animate-twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+.hover-wiggle:hover { animation: wiggle 0.5s ease-in-out; }
 .page-enter { animation: rise 0.45s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {

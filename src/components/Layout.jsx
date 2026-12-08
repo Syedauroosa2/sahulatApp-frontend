@@ -32,7 +32,7 @@ export default function Layout() {
       <header className="sticky top-0 z-20 border-b border-white/70 bg-white/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link to="/" className="group flex items-center gap-2">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-emerald-500 font-display text-lg font-extrabold text-gold shadow-glow transition duration-300 group-hover:rotate-6">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand to-pink-400 font-display text-lg font-extrabold text-white shadow-glow transition duration-300 group-hover:rotate-12">
               S
             </span>
             <span className="font-display text-xl font-extrabold text-brand-deep">Sahulat</span>
@@ -72,7 +72,7 @@ export default function Layout() {
               )}
             </NavLink>
             <div className="hidden items-center gap-2 sm:flex">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand-soft to-emerald-200 text-sm font-bold text-brand-deep">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand-soft to-teal-200 text-sm font-bold text-brand-deep">
                 {initials(user.name)}
               </span>
               <div className="leading-tight">

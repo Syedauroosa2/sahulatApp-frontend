@@ -11,7 +11,7 @@ import { btn, errorText, input, label } from "../utils/ui.js";
 
 const ROLES = [
   { value: "customer", title: "I need services", desc: "Book and track services", icon: "user", grad: "from-amber-400 to-orange-500" },
-  { value: "provider", title: "I provide services", desc: "Take jobs and earn", icon: "briefcase", grad: "from-brand to-emerald-500" },
+  { value: "provider", title: "I provide services", desc: "Take jobs and earn", icon: "briefcase", grad: "from-brand to-pink-500" },
 ];
 
 export default function Register() {
@@ -36,7 +36,7 @@ export default function Register() {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-6 mesh">
       <span className="animate-drift pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-gold/25 blur-3xl" aria-hidden="true" />
-      <form onSubmit={handleSubmit(onSubmit)} className="animate-rise card relative w-full max-w-lg space-y-6 p-7 shadow-[0_30px_60px_-30px_rgba(10,77,60,0.4)]">
+      <form onSubmit={handleSubmit(onSubmit)} className="animate-rise card relative w-full max-w-lg space-y-6 p-7 shadow-[0_30px_60px_-30px_rgba(91,75,214,0.4)]">
         <div>
           <h1 className="text-3xl font-bold">Create your account</h1>
           <p className="mt-1 text-slate-600">Choose how you will use Sahulat.</p>
